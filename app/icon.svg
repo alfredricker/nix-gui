@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+ <defs><linearGradient id="a" x2=".7" y2="1"><stop stop-color="#ffb4cc"/><stop offset=".5" stop-color="#b45aa1"/><stop offset="1" stop-color="#552579"/></linearGradient></defs>
+ <rect x="5" y="5" width="118" height="118" rx="30" fill="url(#a)" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+ <g fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+ <path id="arm" d="M64 24v40m-14-28 14 12 14-12"/>
+ <use href="#arm" transform="rotate(60 64 64)"/><use href="#arm" transform="rotate(120 64 64)"/><use href="#arm" transform="rotate(180 64 64)"/><use href="#arm" transform="rotate(240 64 64)"/><use href="#arm" transform="rotate(300 64 64)"/>
+ </g>
+</svg>
