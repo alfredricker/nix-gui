@@ -52,7 +52,7 @@ def button(title, callback, style="", icon=None):
 
 class Window(Gtk.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title="Nix GUI", default_width=900, default_height=635)
+        super().__init__(application=app, title="Nix GUI", default_width=840, default_height=592)
         self.cfg = core.settings()
         self.busy = False
         self.matches = None
@@ -67,9 +67,9 @@ class Window(Gtk.ApplicationWindow):
         self.connect("close-request", self.closing)
         root = box(gap=0, style="shell")
         self.set_child(root)
-        self.side = box(True, 5, "sidebar")
+        self.side = box(True, 2, "sidebar")
         root.append(self.side)
-        self.side.set_size_request(202, -1)
+        self.side.set_size_request(210, -1)
         controls = box(gap=8, style="controls")
         for title, cb in [("Close", self.close), ("Minimize", self.minimize),
                           ("Maximize", lambda: self.unmaximize() if self.is_maximized() else self.maximize())]:
@@ -104,7 +104,7 @@ class Window(Gtk.ApplicationWindow):
         footer = box(style="footer")
         main.append(footer)
         self.spinner = Gtk.Spinner()
-        self.status = label("Ready", "small", True)
+        self.status = label("", "small", True)
         footer.append(self.spinner)
         footer.append(self.status)
         self.details = button("Details", self.show_log, "link")
@@ -123,7 +123,7 @@ class Window(Gtk.ApplicationWindow):
         self.title.set_text(page)
         for name, nav in self.nav.items():
             nav.set_css_classes(["nav", "selected"] if page == name else ["nav"])
-        self.content = box(True, 10, "content")
+        self.content = box(True, 8, "content")
         self.scroll.set_child(self.content)
         self.scroll.get_vadjustment().set_value(0)
         try:
@@ -141,10 +141,10 @@ class Window(Gtk.ApplicationWindow):
     def row(self, name, desc, icon, title, callback, style=""):
         line = box(gap=14, style="glass")
         image = Gtk.Image.new_from_icon_name(icon)
-        image.set_pixel_size(21)
+        image.set_pixel_size(18)
         image.add_css_class("tile")
         line.append(image)
-        copy = box(True, 4)
+        copy = box(True, 2)
         copy.append(label(name, "bold", True))
         detail = label(desc, "small")
         detail.set_tooltip_text(desc)
@@ -156,27 +156,46 @@ class Window(Gtk.ApplicationWindow):
         return action
 
     def overview(self, apps):
-        hero = box(True, 6, "hero")
-        hero.append(label("NIXOS", "eyebrow"))
-        hero.append(label(f"Hi, {self.cfg['displayName']}", "greeting"))
-        version = platform.freedesktop_os_release().get("PRETTY_NAME", "Linux")
-        hero.append(label(version + "   ·   " + socket.gethostname(), "subtitle"))
+        hero = box(True, 3, "hero")
+        logo = Gtk.Image.new_from_file(str(Path(__file__).with_name("icon.svg")))
+        logo.set_pixel_size(100)
+        hero.append(logo)
+        release = platform.freedesktop_os_release()
+        for text, style in [(release.get("NAME", "Linux"), "system-name"),
+                            (release.get("VERSION", platform.release()), "small")]:
+            heading = label(text, style)
+            heading.set_xalign(0.5)
+            hero.append(heading)
         self.content.append(hero)
+
         disk = shutil.disk_usage("/")
-        line = box(gap=12, style="glass")
-        line.append(Gtk.Image.new_from_icon_name("drive-harddisk-symbolic"))
-        line.append(label("Storage", "bold"))
-        meter = Gtk.ProgressBar(fraction=disk.used / disk.total, hexpand=True, valign=Gtk.Align.CENTER)
-        line.append(meter)
-        line.append(label(f"{disk.free / 2**30:.1f} GiB free", "small"))
-        self.content.append(line)
-        self.content.append(label("Quick access", "section"))
-        for page, title, desc in [
-            ("Discover", "Find an app", "Browse suggestions or search Nix packages"),
-            ("My Apps", "My Apps", f"{len(apps)} installed with Nix GUI"),
-            ("Updates", "Software updates", "Manage apps and system software"),
+        storage = box(True, 10, "glass")
+        line = box()
+        line.append(label("Storage", "bold", True))
+        line.append(label(f"{disk.free / 2**30:.1f} GiB free of {disk.total / 2**30:.1f} GiB", "small"))
+        storage.append(line)
+        storage.append(Gtk.ProgressBar(fraction=disk.used / disk.total))
+        self.content.append(storage)
+
+        self.content.append(label("Software", "section"))
+        group = box(True, 0, "group")
+        self.content.append(group)
+        count = len(apps)
+        for page, title, detail in [
+            ("Discover", "Find apps", ""),
+            ("My Apps", "My Apps", f"{count} installed"),
+            ("Updates", "Software updates", ""),
         ]:
-            self.row(title, desc, PAGES[page], "Open", lambda p=page: self.show_page(p))
+            row = button(title, lambda p=page: self.show_page(p), "shortcut", PAGES[page])
+            line = row.get_child()
+            line.get_first_child().add_css_class(page.split()[0].lower())
+            value = label(detail, "small", True)
+            value.set_xalign(1)
+            line.append(value)
+            arrow = Gtk.Image.new_from_icon_name("go-next-symbolic")
+            arrow.add_css_class("arrow")
+            line.append(arrow)
+            group.append(row)
 
     def packages(self, apps):
         if self.page == "Discover":

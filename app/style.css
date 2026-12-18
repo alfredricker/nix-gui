@@ -1,58 +1,79 @@
 @define-color plum ACCENT;
 window.background.nix-gui { background: transparent; }
 .shell {
-  background: radial-gradient(ellipse at 95% 100%, #e4dff8, #e4dff800 65%),
-              linear-gradient(130deg, #fff3f7, #faf8fc 70%);
-  color: #322737; font: 15px Inter, sans-serif; border-radius: 18px;
+  background: radial-gradient(ellipse at 0 90%, #d3cff8, #d3cff800 42%),
+              linear-gradient(110deg, #f5dfeb, #f8f8fa 43%);
+  color: #232329;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  letter-spacing: -0.2px;
+  border-radius: 20px;
 }
 .sidebar {
-  padding: 0 14px 18px; border-right: 1px solid alpha(@plum,.1);
-  background: radial-gradient(ellipse at 0 85%, #c7bfea, #c7bfea00 50%),
-              linear-gradient(155deg, #f6dbe7, #f3eefa 60%, #e4d4ef);
-  border-radius: 18px 0 0 18px;
+  margin: 8px;
+  padding: 0 10px 12px;
+  border: 1px solid #ffffffcf;
+  background: linear-gradient(150deg, #ffffff70, #ffffff40);
+  border-radius: 15px;
+  box-shadow: 0 2px 8px #33213a0d;
 }
-.controls { padding: 20px 7px 14px; }
+.controls { padding: 12px 5px 15px; }
 .shell button {
-  border: none; background: alpha(@plum,.085); color: @plum; padding: 7px 17px;
-  border-radius: 18px; box-shadow: none; text-shadow: none; font-weight: 600; min-height: 18px;
+  border: none; background: alpha(@plum,.08); color: @plum; padding: 5px 16px;
+  border-radius: 18px; box-shadow: none; text-shadow: none; font-weight: 550; min-height: 18px;
+  font-size: 13px;
 }
-.shell button:hover { background: alpha(@plum,.16); }
+.shell button:hover { background: alpha(@plum,.15); }
 .shell button:disabled { opacity: .55; }
-.shell button.dot { padding: 0; min-width: 13px; min-height: 13px; box-shadow: inset 0 0 0 1px #0001; }
+.shell button.dot { padding: 0; min-width: 12px; min-height: 12px; box-shadow: inset 0 0 0 1px #0001; }
 .dot label { font-size: 0; }
 .shell button.close { background: #ff6059; }
 .shell button.minimize { background: #ffbd44; }
 .shell button.maximize { background: #29c941; }
 .shell button.dot:hover { filter: brightness(.90); }
-.identity { padding: 10px 6px 20px; }
-.avatar { background: linear-gradient(135deg,#ed98b5,@plum); border-radius: 50%; color: white;
-  font-size: 20px; font-weight: bold; min-width: 42px; min-height: 42px; }
-.shell button.nav { color: #46384f; background: transparent; padding: 11px 14px; border-radius: 12px; font-weight: 500; }
-.shell button.nav:hover { background: #ffffff70; }
-.shell button.selected, .shell button.primary { background: @plum; color: white; }
-.shell button.primary:hover, .shell button.selected:hover { background: shade(@plum,1.14); }
-.title { font-weight: 750; font-size: 25px; padding: 24px 32px 18px; }
-.content { padding: 2px 32px 16px; }
-.hero {
-  padding: 23px 25px; color: white; border-radius: 20px;
-  background: radial-gradient(ellipse at 87% 156%, #fff0 46%, #fff6 46.5%, #fff1 47%, #fff0 64%),
-              radial-gradient(ellipse at 105% 160%, #bb87c5 50%, #ffdfeb 52%, #ffdfeb00 53%),
-              radial-gradient(ellipse at 95% 0%, #ffb593 0%, #f6a6bc 28%, #f6a6bc00 60%),
-              linear-gradient(120deg,shade(@plum,.78),@plum 34%, #ac75cb 80%);
-  box-shadow: inset 0 1px 1px #fffa, 0 5px 12px #64336b18;
+.identity { padding: 7px 8px 19px; }
+.avatar {
+  background: linear-gradient(160deg,#e5a6c1,@plum);
+  border-radius: 50%; color: white;
+  font-size: 18px; font-weight: 500; min-width: 38px; min-height: 38px;
 }
-.eyebrow { font-size: 11px; letter-spacing: 2px; font-weight: 800; }
-.greeting { font-size: 31px; font-weight: 750; }
-.subtitle { font-size: 14px; }
-.section { padding: 10px 3px 1px; font-weight: 700; font-size: 16px; }
-.sidebar .section { padding: 10px 14px 2px; color: #594562; font-size: 13px; }
-.glass { color: #322737; border: 1px solid #fff; border-radius: 16px; padding: 12px 16px;
-  background: #ffffffaf; box-shadow: 0 2px 5px #5532520d; }
-.bold { font-weight: 650; }
-.small { font-size: 13px; color: #675d71; }
-.tile { color: @plum; background: alpha(@plum,.09); border-radius: 11px; padding: 10px; }
-progressbar trough { background: #e7dfed; border: none; }
-progressbar progress { background: linear-gradient(to right,@plum,#ca79ac); border: none; }
-.footer { padding: 4px 32px 12px; min-height: 32px; }
+.shell button.nav, .shell button.shortcut {
+  color: #27262c; background: transparent; padding: 9px 11px;
+  border-radius: 10px; font-size: 14px; font-weight: 400;
+}
+.nav image { color: @plum; }
+.shell button.nav:hover { background: #ffffff80; }
+.shell button.selected { background: alpha(@plum,.11); font-weight: 550; }
+.shell button.selected:hover { background: alpha(@plum,.15); }
+.shell button.primary { background: @plum; color: white; }
+.shell button.primary:hover { background: shade(@plum,1.14); }
+.title { font-weight: 620; font-size: 19px; letter-spacing: -0.5px; padding: 19px 28px 12px; }
+.content { padding: 2px 30px 12px 24px; }
+.hero { padding: 0 0 18px; }
+.system-name { font-size: 25px; font-weight: 600; letter-spacing: -0.8px; }
+.section { padding: 14px 2px 1px; font-weight: 600; }
+.sidebar .section { padding: 10px 11px 4px; color: #716677; font-size: 12px; }
+.glass, .group {
+  border: 1px solid #24202e13; border-radius: 14px;
+  background: #ffffffdb; box-shadow: 0 1px 3px #251e3006;
+}
+.glass { padding: 11px 16px; }
+.shell button.shortcut { padding: 12px 16px; border-radius: 0; }
+.shell button.shortcut:first-child { border-radius: 13px 13px 0 0; }
+.shell button.shortcut:last-child { border-radius: 0 0 13px 13px; }
+.shell button.shortcut + button { border-top: 1px solid #24202e12; }
+.shell button.shortcut:hover { background: alpha(@plum,.05); }
+.shortcut image:first-child { padding: 5px; color: white; border-radius: 7px; }
+.discover { background: linear-gradient(#60b9ff,#1673ef); }
+.my { background: linear-gradient(#c493fa,#9058df); }
+.updates { background: linear-gradient(#a0a6b2,#646a79); }
+.arrow { color: #98989f; }
+.bold { font-weight: 550; }
+.small { font-size: 13px; font-weight: 400; color: #6c6975; }
+.tile { color: @plum; background: alpha(@plum,.08); border-radius: 10px; padding: 9px; }
+progressbar trough, progressbar progress { margin: 0; min-width: 0; min-height: 7px; border: none; border-radius: 6px; }
+progressbar trough { background: #ebeaef; }
+progressbar progress { background: linear-gradient(to right,@plum,#cb80b2); }
+.footer { padding: 0 30px 8px; min-height: 26px; }
 .shell button.link { background: transparent; padding: 4px; }
-searchentry { border-radius: 18px; padding: 7px 14px; background: white; color: #342439; }
+.shell searchentry { border-radius: 14px; padding: 6px 12px; background: white; color: #242329; }

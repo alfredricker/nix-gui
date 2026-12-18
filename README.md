@@ -4,6 +4,8 @@ A GTK 4 desktop app for managing personal software, NixOS updates and power on G
 
 ![Overview with a plum accent](docs/overview.png)
 
+The app includes Inter and uses a recolored version of the standard Nix snowflake from [NixOS artwork](https://github.com/NixOS/nixos-artwork). The sidebar uses layered gradients to simulate frosted glass.
+
 ## Home Manager
 
 Use Nix with flakes and nix-command enabled. Add this flake to the system inputs once it is hosted, with `inputs.nix-gui.inputs.nixpkgs.follows = "nixpkgs";`. Pass the system inputs via `home-manager.extraSpecialArgs = { inherit inputs; };`. In the user's Home Manager module, use the following settings.
